@@ -1,0 +1,24 @@
+import { use, type JSX } from "react"
+import { UserContext } from "../context/UserContext"
+import { Navigate } from "react-router";
+
+interface Props {
+    element: JSX.Element, // o React.ReactNode
+}
+// Ruta privada
+
+export const PrivateRoute = ({ element }: Props) => {
+    const { authStatus } = use(UserContext);
+
+    if (authStatus === 'checking') {
+        return null;
+    }
+
+    if (authStatus === 'authenticated') {
+        return element;
+    }
+
+    return <Navigate to={'/login'} replace />
+}
+
+// replace es para que no cree una entrada al historial del navegador web
